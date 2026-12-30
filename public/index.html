@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">CodeAlpha Store</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cart.html">Cart <span id="cart-count" class="badge">0</span></a>
+            <a href="auth.html" id="auth-link">Login / Register</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Our Products</h1>
+        <div id="product-grid" class="product-grid">
+            <p>Loading products...</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        async function loadProducts() {
+            const grid = document.getElementById('product-grid');
+            try {
+                const res = await fetch(`${API}/products`);
+                const products = await res.json();
+                grid.innerHTML = products.map(p => `
+                    <div class="product-card">
+                        <img src="${p.image_url}" alt="${p.name}">
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <p class="price">₹${Number(p.price).toFixed(2)}</p>
+                            <a href="product.html?id=${p.id}" class="btn">View Details</a>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                grid.innerHTML = '<p>Failed to load products. Make sure the server is running.</p>';
+            }
+        }
+        loadProducts();
+    </script>
+</body>
+</html>
